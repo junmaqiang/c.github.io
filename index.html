@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三高健康管理 - 预防、调理与治疗专业指南</title>
+    <meta name="description" content="专业的三高（高血压、高血脂、高血糖）健康管理平台，提供三高的危害、预防方法、饮食调理、治疗方案和运动建议等专业资讯。">
+    <meta name="keywords" content="三高的危害, 三高的预防方法, 三高的饮食调理, 三高的治疗方案, 三高人群的运动建议">
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 配置Tailwind自定义颜色 -->
+    <link rel="icon" type="image/png" href="/images/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="shortcut icon" href="/images/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32',       // 主要色：深绿色
+                        secondary: '#66BB6A',     // 辅助色：浅绿色
+                        accent: '#FF7043',        // 强调色：橙色
+                        neutral: '#757575',       // 中性色：灰色
+                        extended: '#B2DFDB'       // 扩展色：淡青色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        
+        /* 导航栏滚动效果 */
+        .navbar-scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 overflow-x-hidden">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <i class="fa fa-heartbeat text-primary text-3xl mr-3"></i>
+                    <span class="text-xl font-bold text-primary">三高健康管理</span>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary transition-colors font-medium">首页</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary transition-colors font-medium">认识三高</a>
+                    <a href="#dangers" class="text-gray-700 hover:text-primary transition-colors font-medium">三高的危害</a>
+                    <a href="#prevention" class="text-gray-700 hover:text-primary transition-colors font-medium">预防方法</a>
+                    <a href="#diet" class="text-gray-700 hover:text-primary transition-colors font-medium">饮食调理</a>
+                    <a href="#treatment" class="text-gray-700 hover:text-primary transition-colors font-medium">治疗方案</a>
+                    <a href="#exercise" class="text-gray-700 hover:text-primary transition-colors font-medium">运动建议</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors font-medium">咨询专家</a>
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none">
+                    <i class="fa fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#home" class="block text-gray-700 hover:text-primary transition-colors py-2">首页</a>
+                <a href="#about" class="block text-gray-700 hover:text-primary transition-colors py-2">认识三高</a>
+                <a href="#dangers" class="block text-gray-700 hover:text-primary transition-colors py-2">三高的危害</a>
+                <a href="#prevention" class="block text-gray-700 hover:text-primary transition-colors py-2">预防方法</a>
+                <a href="#diet" class="block text-gray-700 hover:text-primary transition-colors py-2">饮食调理</a>
+                <a href="#treatment" class="block text-gray-700 hover:text-primary transition-colors py-2">治疗方案</a>
+                <a href="#exercise" class="block text-gray-700 hover:text-primary transition-colors py-2">运动建议</a>
+                <a href="#contact" class="block text-gray-700 hover:text-primary transition-colors py-2">咨询专家</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-primary/90 to-primary">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 animate-fade-in">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-white leading-tight text-shadow mb-6">
+                        科学管理三高<br>守护健康人生
+                    </h1>
+                    <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 mb-8 max-w-lg">
+                        专业提供高血压、高血脂、高血糖的预防、调理与治疗方案，让您远离三高困扰，享受健康生活。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#prevention" class="bg-accent hover:bg-accent/90 text-white font-medium py-3 px-8 rounded-full transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            了解预防方法
+                        </a>
+                        <a href="#contact" class="bg-white hover:bg-gray-100 text-primary font-medium py-3 px-8 rounded-full transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            咨询健康专家
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 animate-fade-in delay-200">
+                    <img src="https://picsum.photos/id/237/600/400" alt="健康生活方式图示" class="rounded-2xl shadow-2xl w-full object-cover h-[300px] md:h-[400px]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 统计数据 -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="p-6 bg-white rounded-xl shadow-md">
+                    <div class="text-4xl font-bold text-primary mb-2">2.6亿</div>
+                    <div class="text-neutral">高血压患者</div>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-md">
+                    <div class="text-4xl font-bold text-primary mb-2">1.6亿</div>
+                    <div class="text-neutral">高血脂患者</div>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-md">
+                    <div class="text-4xl font-bold text-primary mb-2">1.2亿</div>
+                    <div class="text-neutral">糖尿病患者</div>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-md">
+                    <div class="text-4xl font-bold text-accent mb-2">40%</div>
+                    <div class="text-neutral">成人超重率</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 认识三高 -->
+    <section id="about" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-gray-800 mb-4">认识三高</h2>
+                <p class="text-neutral text-lg max-w-3xl mx-auto">三高是指高血压、高血脂和高血糖，是现代社会常见的慢性疾病，严重威胁人们的健康。了解三高，是预防和治疗的第一步。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 高血压 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-tint text-primary text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">高血压</h3>
+                        <p class="text-neutral mb-4">血压持续高于正常水平（140/90 mmHg），会增加心脏负担，损害血管健康，是心脑血管疾病的重要危险因素。</p>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>常见症状：头晕、头痛、心悸</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>易患人群：肥胖者、高盐饮食者</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 高血脂 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-oil-can text-primary text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">高血脂</h3>
+                        <p class="text-neutral mb-4">血液中胆固醇或甘油三酯水平过高，会导致血管壁脂质沉积，形成动脉粥样硬化，增加心脑血管疾病风险。</p>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>常见症状：多数无明显症状</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>易患人群：高脂饮食者、缺乏运动者</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 高血糖 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-balance-scale text-primary text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">高血糖</h3>
+                        <p class="text-neutral mb-4">血液中葡萄糖浓度超过正常范围，长期高血糖会损害全身血管和神经，导致多种并发症，即糖尿病。</p>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>常见症状：多饮、多食、多尿、体重减轻</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>易患人群：肥胖者、有家族遗传史者</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 三高的危害 -->
+    <section id="dangers" class="py-16 md:py-24 bg-gradient-to-br from-gray-50 to-extended/30">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-gray-800 mb-4">三高的危害</h2>
+                <p class="text-neutral text-lg max-w-3xl mx-auto">三高是沉默的杀手，初期症状不明显，但长期不控制会对身体多个器官造成严重损害，甚至危及生命。</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/id/1080/600/400" alt="三高对身体的危害图示" class="rounded-2xl shadow-xl w-full h-auto">
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-start">
+                                <div class="bg-accent/10 p-3 rounded-full mr-4">
+                                    <i class="fa fa-heart text-accent text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-800 mb-2">心血管疾病</h3>
+                                    <p class="text-neutral">三高会导致动脉硬化、冠心病、心肌梗死、心力衰竭等严重心脏疾病，是心血管疾病的主要危险因素。</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-start">
+                                <div class="bg-accent/10 p-3 rounded-full mr-4">
+                                    <i class="fa fa-brain text-accent text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-800 mb-2">脑血管疾病</h3>
+                                    <p class="text-neutral">高血压是中风的首要危险因素，而高血脂和高血糖会加速脑血管硬化，增加脑出血和脑梗塞的风险。</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-start">
+                                <div class="bg-accent/10 p-3 rounded-full mr-4">
+                                    <i class="fa fa-kidneys text-accent text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-800 mb-2">肾脏损害</h3>
+                                    <p class="text-neutral">长期三高会损伤肾脏微血管，导致肾功能下降，严重时可发展为慢性肾衰竭和尿毒症。</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-start">
+                                <div class="bg-accent/10 p-3 rounded-full mr-4">
+                                    <i class="fa fa-eye text-accent text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-800 mb-2">眼部病变</h3>
+                                    <p class="text-neutral">高血糖会损伤眼底血管，导致视网膜病变，严重时可导致失明；高血压也会增加眼底出血风险。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 预防方法 -->
+    <section id="prevention" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-gray-800 mb-4">三高的预防方法</h2>
+                <p class="text-neutral text-lg max-w-3xl mx-auto">预防胜于治疗，通过科学的生活方式调整，可以有效降低三高的发生风险，保持身体健康。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div class="flex">
+                        <div class="flex-shrink-0 bg-primary text-white h-10 w-10 rounded-full flex items-center justify-center font-bold text-xl mr-4">1</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">健康饮食</h3>
+                            <p class="text-neutral">减少钠盐摄入，每日食盐摄入量不超过5克；控制脂肪和糖分摄入，增加蔬菜、水果、全谷物和优质蛋白质的摄入。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex">
+                        <div class="flex-shrink-0 bg-primary text-white h-10 w-10 rounded-full flex items-center justify-center font-bold text-xl mr-4">2</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">规律运动</h3>
+                            <p class="text-neutral">每周至少进行150分钟中等强度有氧运动，如快走、慢跑、游泳等，也可适当进行力量训练，保持健康体重。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex">
+                        <div class="flex-shrink-0 bg-primary text-white h-10 w-10 rounded-full flex items-center justify-center font-bold text-xl mr-4">3</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">戒烟限酒</h3>
+                            <p class="text-neutral">吸烟会损伤血管内皮，增加三高风险；过量饮酒会导致血压升高和肝脏损伤，应限制饮酒量或戒酒。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="flex">
+                        <div class="flex-shrink-0 bg-primary text-white h-10 w-10 rounded-full flex items-center justify-center font-bold text-xl mr-4">4</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">保持良好心态</h3>
+                            <p class="text-neutral">长期精神紧张、焦虑会导致血压升高，应学会调节情绪，保持心态平和，避免过度紧张和压力。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex">
+                        <div class="flex-shrink-0 bg-primary text-white h-10 w-10 rounded-full flex items-center justify-center font-bold text-xl mr-4">5</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">定期体检</h3>
+                            <p class="text-neutral">40岁以上人群应每年至少测量一次血压、血脂和血糖，早发现、早干预，防止疾病进展。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex">
+                        <div class="flex-shrink-0 bg-primary text-white h-10 w-10 rounded-full flex items-center justify-center font-bold text-xl mr-4">6</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">充足睡眠</h3>
+                            <p class="text-neutral">保证每天7-8小时的充足睡眠，睡眠不足会导致血压升高、血糖代谢异常，增加三高风险。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-primary/10 rounded-2xl p-8 md:p-10">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/3">
+                        <img src="https://picsum.photos/id/1060/400/300" alt="健康生活方式" class="rounded-xl shadow-lg w-full h-auto">
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-bold text-primary mb-4">三高预防的关键时期</h3>
+                        <p class="text-neutral mb-4">三高的预防应从年轻时开始，尤其是有家族遗传史、肥胖、久坐不动等高危人群，更应提前做好预防措施。研究表明，健康的生活方式可以使三高的发生风险降低50%以上。</p>
+                        <p class="text-neutral">即使已经出现三高的早期迹象，通过积极的生活方式干预，也可以有效延缓疾病进展，减少并发症的发生。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 饮食调理 -->
+    <section id="diet" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-gray-800 mb-4">三高的饮食调理</h2>
+                <p class="text-neutral text-lg max-w-3xl mx-auto">合理的饮食是控制三高的基础，通过科学搭配膳食，可以有效调节血压、血脂和血糖水平。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- 高血压饮食 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-40 bg-primary/80 flex items-center justify-center">
+                        <h3 class="text-2xl font-bold text-white">高血压饮食</h3>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3 text-neutral">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>严格限制钠盐摄入，每日不超过5克</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>增加钾的摄入，多吃香蕉、菠菜、土豆等</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>减少脂肪摄入，尤其是动物脂肪</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-times-circle text-accent mt-1 mr-2"></i>
+                                <span>避免腌制食品、加工肉类和高盐零食</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 高血脂饮食 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-40 bg-primary/80 flex items-center justify-center">
+                        <h3 class="text-2xl font-bold text-white">高血脂饮食</h3>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3 text-neutral">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>增加不饱和脂肪酸摄入，如橄榄油、鱼油</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>多吃富含膳食纤维的食物，如燕麦、芹菜</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>适量摄入坚果，如杏仁、核桃（每日一小把）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-times-circle text-accent mt-1 mr-2"></i>
+                                <span>减少动物内脏、肥肉、油炸食品摄入</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 高血糖饮食 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-40 bg-primary/80 flex items-center justify-center">
+                        <h3 class="text-2xl font-bold text-white">高血糖饮食</h3>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3 text-neutral">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>控制总热量摄入，合理分配三餐</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>选择低升糖指数食物，如全谷物、豆类</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>增加膳食纤维摄入，延缓血糖上升</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-times-circle text-accent mt-1 mr-2"></i>
+                                <span>避免精制糖、甜点、含糖饮料</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 饮食金字塔 -->
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">三高人群健康饮食金字塔</h3>
+                <div class="relative max-w-3xl mx-auto">
+                    <div class="py-6 px-4 bg-primary/10 rounded-t-xl text-center border-b border-primary/20">
+                        <div class="font-bold text-primary">每日少量</div>
+                        <div class="text-sm text-neutral">油脂、盐、糖</div>
+                    </div>
+                    <div class="py-6 px-4 bg-primary/15 rounded-none text-center border-b border-primary/20">
+                        <div class="font-bold text-primary">每日适量</div>
+                        <div class="text-sm text-neutral">肉、蛋、奶、豆类</div>
+                    </div>
+                    <div class="py-6 px-4 bg-primary/20 rounded-none text-center border-b border-primary/20">
+                        <div class="font-bold text-primary">每日较多</div>
+                        <div class="text-sm text-neutral">蔬菜、水果</div>
+                    </div>
+                    <div class="py-6 px-4 bg-primary/25 rounded-b-xl text-center">
+                        <div class="font-bold text-primary">每日主要</div>
+                        <div class="text-sm text-neutral">全谷物、杂豆、薯类</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 治疗方案 -->
+    <section id="treatment" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-gray-800 mb-4">三高的治疗方案</h2>
+                <p class="text-neutral text-lg max-w-3xl mx-auto">三高的治疗需要综合考虑生活方式干预和药物治疗，具体方案应根据个人情况由医生制定。</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="lg:w-1/2">
+                    <div class="bg-white rounded-2xl shadow-lg p-8 h-full">
+                        <h3 class="text-2xl font-bold text-primary mb-6">高血压的治疗</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">生活方式干预</h4>
+                            <ul class="space-y-2 text-neutral ml-6 list-disc">
+                                <li>减轻体重，保持健康BMI（18.5-24.9）</li>
+                                <li>坚持规律有氧运动，每周至少150分钟</li>
+                                <li>严格限制钠盐摄入，戒烟限酒</li>
+                                <li>保持心理平衡，避免过度紧张</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">药物治疗</h4>
+                            <ul class="space-y-2 text-neutral ml-6 list-disc">
+                                <li>钙通道阻滞剂（如氨氯地平）</li>
+                                <li>血管紧张素转换酶抑制剂（如依那普利）</li>
+                                <li>血管紧张素受体拮抗剂（如氯沙坦）</li>
+                                <li>利尿剂（如氢氯噻嗪）</li>
+                                <li>β受体阻滞剂（如美托洛尔）</li>
+                            </ul>
+                            <p class="mt-4 text-sm text-neutral italic">注：药物治疗需在医生指导下进行，定期监测血压，及时调整用药方案。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-white rounded-2xl shadow-lg p-8 h-full">
+                        <h3 class="text-2xl font-bold text-primary mb-6">高血脂与高血糖的治疗</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">高血脂治疗</h4>
+                            <ul class="space-y-2 text-neutral ml-6 list-disc">
+                                <li>生活方式干预：低脂饮食、增加运动、戒烟限酒</li>
+                                <li>他汀类药物（如阿托伐他汀）降低胆固醇</li>
+                                <li>贝特类药物（如非诺贝特）降低甘油三酯</li>
+                                <li>定期监测血脂水平，调整治疗方案</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">高血糖（糖尿病）治疗</h4>
+                            <ul class="space-y-2 text-neutral ml-6 list-disc">
+                                <li>生活方式干预：控制饮食、规律运动、减轻体重</li>
+                                <li>口服降糖药（如二甲双胍、磺脲类药物）</li>
+                                <li>胰岛素治疗（适用于1型糖尿病和部分2型糖尿病）</li>
+                                <li>定期监测血糖，预防并发症</li>
+                            </ul>
+                            <p class="mt-4 text-sm text-neutral italic">注：糖尿病患者需在专科医生指导下进行治疗，避免自行调整药物。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 综合管理 -->
+            <div class="mt-12 bg-accent/10 rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">三高的综合管理原则</h3>
+                <p class="text-neutral mb-6">三高常常同时存在，相互影响，因此需要进行综合管理：</p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-stethoscope text-primary text-xl mr-3"></i>
+                            <h4 class="font-bold text-gray-800">定期监测</h4>
+                        </div>
+                        <p class="text-neutral text-sm">定期测量血压、血脂和血糖，及时发现异常变化，为治疗调整提供依据。</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-user-md text-primary text-xl mr-3"></i>
+                            <h4 class="font-bold text-gray-800">专科诊疗</h4>
+                        </div>
+                        <p class="text-neutral text-sm">建议到心内科、内分泌科等专科门诊就诊，制定个性化治疗方案。</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-book text-primary text-xl mr-3"></i>
+                            <h4 class="font-bold text-gray-800">自我管理</h4>
+                        </div>
+                        <p class="text-neutral text-sm">学习三高相关知识，掌握自我管理技能，提高治疗依从性和效果。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 运动建议 -->
+    <section id="exercise" class="py-16 md:py-24 bg-gradient-to-br from-primary/5 to-extended/20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-gray-800 mb-4">三高人群的运动建议</h2>
+                <p class="text-neutral text-lg max-w-3xl mx-auto">适当的运动对控制三高具有重要作用，但需要选择合适的运动方式和强度，避免运动风险。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <img src="https://picsum.photos/id/1059/600/400" alt="三高人群适合的运动" class="rounded-2xl shadow-xl w-full h-auto">
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-6">适合三高人群的运动类型</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4 mt-1">
+                                <i class="fa fa-walking text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">有氧运动</h4>
+                                <p class="text-neutral">快走、慢跑、游泳、骑自行车、太极拳等，每周至少150分钟中等强度有氧运动。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4 mt-1">
+                                <i class="fa fa-dumbbell text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">力量训练</h4>
+                                <p class="text-neutral">每周2-3次，如哑铃、弹力带训练等，增强肌肉力量，改善代谢水平。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 p-3 rounded-full mr-4 mt-1">
+                                <i class="fa fa-spa text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">柔韧性训练</h4>
+                                <p class="text-neutral">瑜伽、普拉提、伸展运动等，改善关节活动度，缓解压力，辅助控制血压。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 运动注意事项 -->
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">运动注意事项</h3>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="border border-gray-200 rounded-xl p-6 hover:border-primary transition-colors">
+                        <div class="text-primary text-3xl mb-4">
+                            <i class="fa fa-heart-pulse"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">控制运动强度</h4>
+                        <p class="text-neutral text-sm">运动时心率保持在（220-年龄）×60%-70%，以微微出汗、能正常交谈为宜，避免剧烈运动。</p>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-xl p-6 hover:border-primary transition-colors">
+                        <div class="text-primary text-3xl mb-4">
+                            <i class="fa fa-clock-o"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">选择合适时间</h4>
+                        <p class="text-neutral text-sm">高血压患者避免清晨运动，最佳时间为下午或傍晚；糖尿病患者应在饭后1-2小时运动，避免空腹。</p>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-xl p-6 hover:border-primary transition-colors">
+                        <div class="text-primary text-3xl mb-4">
+                            <i class="fa fa-bottle-water"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">运动前后准备</h4>
+                        <p class="text-neutral text-sm">运动前进行5-10分钟热身，运动后进行5-10分钟整理活动；运动中适量补水，避免脱水。</p>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-xl p-6 hover:border-primary transition-colors">
+                        <div class="text-primary text-3xl mb-4">
+                            <i class="fa fa-exclamation-triangle"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">注意异常反应</h4>
+                        <p class="text-neutral text-sm">如出现胸痛、头晕、呼吸困难等不适，应立即停止运动；血压过高或血糖过低时不宜运动。</p>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-xl p-6 hover:border-primary transition-colors">
+                        <div class="text-primary text-3xl mb-4">
+                            <i class="fa fa-calendar-check"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">坚持规律运动</h4>
+                        <p class="text-neutral text-sm">运动效果需要长期坚持才能显现，建议制定合理的运动计划，循序渐进，持之以恒。</p>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-xl p-6 hover:border-primary transition-colors">
+                        <div class="text-primary text-3xl mb-4">
+                            <i class="fa fa-user-md"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">个性化运动方案</h4>
+                        <p class="text-neutral text-sm">根据自身健康状况、年龄和运动能力，在医生或专业人士指导下制定个性化运动方案。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专家咨询 -->
+    <section id="contact" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-gray-800 mb-4">咨询健康专家</h2>
+                <p class="text-neutral text-lg max-w-3xl mx-auto">如果您有关于三高的任何疑问，欢迎咨询我们的专业健康顾问，获取个性化的健康建议。</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2">
+                    <div class="bg-white rounded-2xl shadow-xl p-8 h-full">
+                        <h3 class="text-2xl font-bold text-primary mb-6">专家团队</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <img src="https://picsum.photos/id/1027/100/100" alt="张医生" class="w-20 h-20 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">张医生</h4>
+                                    <p class="text-neutral text-sm mb-1">心内科主任医师</p>
+                                    <p class="text-primary text-sm">擅长高血压、冠心病等心血管疾病诊疗</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <img src="https://picsum.photos/id/1062/100/100" alt="李医生" class="w-20 h-20 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">李医生</h4>
+                                    <p class="text-neutral text-sm mb-1">内分泌科副主任医师</p>
+                                    <p class="text-primary text-sm">专注糖尿病及并发症治疗</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <img src="https://picsum.photos/id/1074/100/100" alt="王医生" class="w-20 h-20 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">王医生</h4>
+                                    <p class="text-neutral text-sm mb-1">营养学专家</p>
+                                    <p class="text-primary text-sm">擅长慢性病饮食调理方案制定</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-primary/10 rounded-xl">
+                            <h4 class="font-bold text-gray-800 mb-3">咨询方式</h4>
+                            <div class="space-y-3 text-neutral">
+                                <div class="flex items-center">
+                                    <i class="fa fa-phone text-primary mr-3"></i>
+                                    <span>电话咨询：021-64187088</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa fa-envelope text-primary mr-3"></i>
+                                    <span>邮箱咨询：e@gsynbio.net</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa fa-clock-o text-primary mr-3"></i>
+                                    <span>咨询时间：周一至周五 9:00-17:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h3 class="text-2xl font-bold text-primary mb-6">在线咨询</h3>
+                        
+                        <form>
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请输入您的姓名">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="phone" class="block text-gray-700 font-medium mb-2">电话</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请输入您的联系电话">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="concern" class="block text-gray-700 font-medium mb-2">您关注的问题</label>
+                                <select id="concern" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                    <option value="">请选择您关注的问题类型</option>
+                                    <option value="hypertension">高血压相关</option>
+                                    <option value="hyperlipidemia">高血脂相关</option>
+                                    <option value="hyperglycemia">高血糖/糖尿病相关</option>
+                                    <option value="diet">饮食调理相关</option>
+                                    <option value="exercise">运动健身相关</option>
+                                    <option value="other">其他问题</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-700 font-medium mb-2">咨询内容</label>
+                                <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请详细描述您的问题或症状"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg transition-colors shadow-md hover:shadow-lg">
+                                提交咨询
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-heartbeat text-secondary text-3xl mr-3"></i>
+                        <span class="text-xl font-bold">三高健康管理</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">专业的三高健康管理平台，致力于为您提供科学、专业的健康指导，助您远离三高困扰。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-secondary transition-colors">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-secondary transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-secondary transition-colors">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">认识三高</a></li>
+                        <li><a href="#dangers" class="text-gray-400 hover:text-white transition-colors">三高的危害</a></li>
+                        <li><a href="#prevention" class="text-gray-400 hover:text-white transition-colors">预防方法</a></li>
+                        <li><a href="#diet" class="text-gray-400 hover:text-white transition-colors">饮食调理</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">更多资源</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#treatment" class="text-gray-400 hover:text-white transition-colors">治疗方案</a></li>
+                        <li><a href="#exercise" class="text-gray-400 hover:text-white transition-colors">运动建议</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">专家咨询</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">健康资讯</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">常见问题</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-400">上海市浦东新区张江基因岛2号楼-2层</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone text-secondary mr-3"></i>
+                            <span class="text-gray-400">021-64187088</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope text-secondary mr-3"></i>
+                            <span class="text-gray-400">e@gsynbio.net</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2025 三高健康管理中心 版权所有 | 沪ICP备12345678号</p>
+                <p class="mt-2">本网站信息仅供参考，不能替代专业医疗建议，请在医生指导下进行健康管理。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white p-3 rounded-full shadow-lg transition-all opacity-0 invisible">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+        
+        // 回到顶部按钮
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.add('opacity-0', 'invisible');
+                backToTopButton.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 关闭移动菜单当点击链接时
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // 滚动动画
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('section > div > div:not(.text-center)');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - 100) {
+                    element.classList.add('animate-fade-in');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
